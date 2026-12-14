@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Attic · Your family's files, on a server you own</title>
-  <meta name="description" content="Attic is a self-hosted Dropbox replacement. One Docker container turns your NAS into your family's own cloud drive, right in Finder, the Files app and your browser.">
-  <meta name="theme-color" content="#0F1228">
-  <meta name="color-scheme" content="light">
+  <title>Attic: your family's files, on a server you own</title>
+  <meta name="description" content="Attic is a self-hosted Dropbox replacement. One Docker container turns your NAS into a private cloud drive that shows up in Finder, the Files app and any browser.">
+  <meta name="theme-color" content="#FFF6E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1228" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
 
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,409 +17,277 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Attic">
-  <meta property="og:title" content="Attic · Your family's files, on a server you own">
+  <meta property="og:title" content="Attic: your family's files, on a server you own">
   <meta property="og:description" content="A self-hosted Dropbox replacement that lives in Finder, the Files app and your browser.">
   <meta property="og:url" content="https://anthonycastelli.github.io/attic/">
-  <meta property="og:image" content="https://anthonycastelli.github.io/attic/og-image-dark.png">
+  <meta property="og:image" content="https://anthonycastelli.github.io/attic/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://anthonycastelli.github.io/attic/og-image-dark.png">
+  <meta name="twitter:image" content="https://anthonycastelli.github.io/attic/og-image.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Floating island nav -->
   <header class="nav-wrap">
     <nav class="nav" aria-label="Main">
       <a class="nav-brand" href="#top" aria-label="Attic home">
-        <img src="assets/brand/attic-mark-on-dark.svg" alt="" width="22" height="22">
+        <picture>
+          <source srcset="assets/brand/attic-mark-on-dark.svg" media="(prefers-color-scheme: dark)">
+          <img src="assets/brand/attic-mark.svg" alt="" width="22" height="22">
+        </picture>
         <span>attic</span>
       </a>
       <div class="nav-links">
-        <a href="#everywhere">Apps</a>
+        <a href="#apps">Apps</a>
         <a href="#sharing">Sharing</a>
-        <a href="#safe">Safety</a>
         <a href="#install">Install</a>
         <a href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Docs</a>
       </div>
-      <a class="nav-cta" href="https://github.com/anthonycastelli/attic-server">
-        GitHub
-        <span class="nub"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-      </a>
-      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      <a class="nav-cta" href="https://github.com/anthonycastelli/attic-server"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M206.13,75.92A57.79,57.79,0,0,0,201.2,29a6,6,0,0,0-5.2-3,57.77,57.77,0,0,0-47,24H123A57.77,57.77,0,0,0,76,26a6,6,0,0,0-5.2,3,57.79,57.79,0,0,0-4.93,46.92A55.88,55.88,0,0,0,58,104v8a54.06,54.06,0,0,0,50.45,53.87A37.85,37.85,0,0,0,98,192v10H72a26,26,0,0,1-26-26A38,38,0,0,0,8,138a6,6,0,0,0,0,12,26,26,0,0,1,26,26,38,38,0,0,0,38,38H98v18a6,6,0,0,0,12,0V192a26,26,0,0,1,52,0v40a6,6,0,0,0,12,0V192a37.85,37.85,0,0,0-10.45-26.13A54.06,54.06,0,0,0,214,112v-8A55.88,55.88,0,0,0,206.13,75.92ZM202,112a42,42,0,0,1-42,42H112a42,42,0,0,1-42-42v-8a43.86,43.86,0,0,1,7.3-23.69,6,6,0,0,0,.81-5.76,45.85,45.85,0,0,1,1.43-36.42,45.85,45.85,0,0,1,35.23,21.1A6,6,0,0,0,119.83,62h32.34a6,6,0,0,0,5.06-2.76,45.83,45.83,0,0,1,35.23-21.11,45.85,45.85,0,0,1,1.43,36.42,6,6,0,0,0,.79,5.74A43.78,43.78,0,0,1,202,104Z"/></svg><span>GitHub</span></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </nav>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true">
-    <a href="#everywhere">Apps</a>
+    <a href="#apps">Apps</a>
     <a href="#sharing">Sharing</a>
-    <a href="#safe">Safety</a>
     <a href="#install">Install</a>
     <a href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Docs</a>
     <a href="https://github.com/anthonycastelli/attic-server">GitHub</a>
   </div>
 
-  <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="sky" aria-hidden="true">
-        <div class="stars"></div>
-        <div class="glow glow-a"></div>
-        <div class="glow glow-b"></div>
-        <svg class="ridge" viewBox="0 0 1440 260" preserveAspectRatio="none">
-          <path d="M0 180 160 110 260 150 420 60 560 140 700 90 820 150 980 70 1120 140 1260 100 1440 160V260H0Z" fill="#1B1840"/>
-          <path d="M0 220 200 160 340 200 520 130 690 200 860 150 1040 210 1220 160 1440 210V260H0Z" fill="#141432"/>
-        </svg>
-      </div>
-
-      <div class="hero-inner">
-        <div class="hero-icon reveal">
-          <div class="spill" aria-hidden="true"></div>
-          <img src="assets/brand/attic-icon-mac.webp" alt="The Attic app icon: an arched window, lit from inside, under a glass roof" width="200" height="200">
-        </div>
-        <p class="eyebrow eyebrow-dark reveal">Self-hosted · Mac · iPhone · Web</p>
-        <h1 class="reveal">Your family’s files,<br><em>up in the attic.</em></h1>
-        <p class="lede reveal">Attic is one Docker container that turns your NAS into your family’s own cloud drive. It lives in Finder, the Files app and your browser, and every file stays a normal file on a disk you own.</p>
-        <div class="cta-row reveal">
-          <a class="btn btn-lamp" href="#install">Install in 15 minutes
-            <span class="nub"><svg viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></span>
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/anthonycastelli/attic-server">View the source
-            <span class="nub"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-          </a>
+  <main id="main">
+    <!-- Hero: asymmetric split, real product shots on the right -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <img class="hero-icon rise" src="assets/brand/attic-icon-mac.webp" alt="The Attic app icon" width="88" height="88">
+        <h1 class="rise">Your family’s files,<br class="br-lg"> on a server you own.</h1>
+        <p class="lede rise">Attic turns your NAS into a private cloud drive that shows up in Finder, the Files app and any browser.</p>
+        <div class="cta-row rise">
+          <a class="btn btn-primary" href="#install">Install Attic<span class="nub"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,148.24l-72,72a6,6,0,0,1-8.48,0l-72-72a6,6,0,0,1,8.48-8.48L122,201.51V40a6,6,0,0,1,12,0V201.51l61.76-61.75a6,6,0,0,1,8.48,8.48Z"/></svg></span></a>
+          <a class="btn btn-quiet" href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Read the docs<span class="nub"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></span></a>
         </div>
       </div>
 
-      <!-- product stage -->
-      <div class="stage reveal">
-        <div class="stage-tilt">
-          <div class="bezel bezel-dark browser">
-            <div class="browser-core">
-              <div class="browser-bar">
-                <i></i><i></i><i></i>
-                <div class="url"><svg viewBox="0 0 16 16"><rect x="4" y="7" width="8" height="6" rx="1.5"/><path d="M6 7V5.5a2 2 0 0 1 4 0V7"/></svg>attic.home.arpa</div>
-              </div>
-              <img src="assets/img/web-browse.webp" alt="The Attic web app showing a folder of files in grid view" width="1800" height="1125">
-            </div>
-          </div>
-          <div class="phone phone-hero">
-            <img src="assets/img/iphone-files.webp" alt="The Files tab in the Attic iPhone app" width="644" height="1400" loading="lazy">
-          </div>
+      <div class="hero-art rise">
+        <div class="dusk">
+          <figure class="frame frame-browser">
+            <picture>
+              <img src="assets/img/web-browse.webp" alt="The Attic web app showing a folder of files" width="1800" height="1125" fetchpriority="high">
+            </picture>
+          </figure>
+          <figure class="phone phone-hero">
+            <picture>
+              <source srcset="assets/img/iphone-folder-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="assets/img/iphone-files.webp" alt="The Files tab in the Attic iPhone app" width="644" height="1400">
+            </picture>
+          </figure>
         </div>
       </div>
-
-      <ul class="works-on reveal" aria-label="Runs on">
-        <li>Synology</li><li>Unraid</li><li>TrueNAS</li><li>Raspberry Pi</li><li>Any Docker host</li><li class="mono">amd64 · arm64</li>
-      </ul>
     </section>
 
-    <!-- ============ EVERYWHERE ============ -->
-    <section class="section paper" id="everywhere">
+    <!-- Apps: three-cell bento -->
+    <section class="section" id="apps">
       <div class="wrap">
-        <header class="sec-head reveal">
-          <h2>No new place to put things.<br><em>Just the places you already look.</em></h2>
-        </header>
-
+        <h2 class="reveal">Attic lives where your files already are.</h2>
         <div class="bento">
-          <!-- Finder -->
-          <article class="bezel tile tile-finder reveal">
-            <div class="core">
-              <div class="tile-copy">
-                <h3>In the Finder sidebar</h3>
-                <p>Attic shows up under Locations on your Mac. Files download the moment you open them, and any folder can stay offline. Right-click for links, sharing and version history.</p>
-              </div>
-              <div class="finder" aria-label="Illustration of Attic in the Mac Finder">
-                <div class="finder-side">
-                  <div class="tl"><i></i><i></i><i></i></div>
-                  <p class="fs-h">Favorites</p>
-                  <p class="fs-i"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Recents</p>
-                  <p class="fs-i"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="8" rx="1"/><path d="M5.5 13.5h5"/></svg>Desktop</p>
-                  <p class="fs-i"><svg viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Documents</p>
-                  <p class="fs-h">Locations</p>
-                  <p class="fs-i active"><img src="assets/brand/attic-mark.svg" alt="" width="14" height="14">Attic</p>
-                  <p class="fs-i"><svg viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="11" height="7" rx="1.5"/><circle cx="11" cy="8" r=".6"/></svg>Macintosh HD</p>
-                </div>
-                <div class="finder-main">
-                  <div class="fm-bar"><span>Attic</span><span class="fm-q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4"/><path d="m10 10 3 3"/></svg></span></div>
-                  <div class="fm-row"><span class="fold"></span>Documents<em></em></div>
-                  <div class="fm-row"><span class="fold"></span>Family Photos<em class="tag">Shared</em></div>
-                  <div class="fm-row sel"><span class="fold"></span>Lake House 2026<em class="tag tag-l">Link</em></div>
-                  <div class="fm-row"><span class="doc"></span>Grandpa’s Banjo.m4a<em class="cloud"><svg viewBox="0 0 16 16"><path d="M4.5 12a3 3 0 0 1-.3-6 4 4 0 0 1 7.7 1A2.5 2.5 0 0 1 11.5 12z"/><path d="M8 7.5v3.5M6.5 9.5 8 11l1.5-1.5"/></svg></em></div>
-                  <div class="fm-row"><span class="doc"></span>Taxes 2025.pdf<em class="ok"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="m5.8 8.2 1.5 1.5 3-3.2"/></svg></em></div>
-                  <div class="fm-menu">
-                    <p><svg viewBox="0 0 16 16"><path d="M6.5 9.5 9.5 6.5M7 4.8l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1M9 11.2l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"/></svg>Copy Link</p>
-                    <p><svg viewBox="0 0 16 16"><circle cx="6" cy="6" r="2.2"/><path d="M2.5 13a3.5 3.5 0 0 1 7 0M10.5 4.5a2 2 0 1 1 0 4M11.5 10.5c1.3.4 2 1.3 2 2.5"/></svg>Share Folder…</p>
-                    <p><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Version History</p>
-                    <hr>
-                    <p><svg viewBox="0 0 16 16"><path d="M8 3v7M5 7.5 8 10.5 11 7.5M3.5 13h9"/></svg>Keep Offline</p>
-                  </div>
-                </div>
-              </div>
+          <article class="cell cell-mac reveal">
+            <div class="cell-copy">
+              <h3><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,138H48a14,14,0,0,0-14,14v48a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V152A14,14,0,0,0,208,138Zm2,62a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V152a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM208,42H48A14,14,0,0,0,34,56v48a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V56A14,14,0,0,0,208,42Zm2,62a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM190,80a10,10,0,1,1-10-10A10,10,0,0,1,190,80Zm0,96a10,10,0,1,1-10-10A10,10,0,0,1,190,176Z"/></svg>Finder on your Mac</h3>
+              <p>Attic appears under Locations. Files download when you open them, and a right-click gives you links, sharing and version history.</p>
+            </div>
+            <div class="cell-art mac-art">
+              <figure class="frame frame-mac">
+                <picture>
+                  <source srcset="assets/img/mac-welcome-finder-dark.webp" media="(prefers-color-scheme: dark)">
+                  <img src="assets/img/mac-welcome-finder-light.webp" alt="The Add Attic to Finder window in the Mac app, with online-only and always-downloaded options" width="1152" height="790" loading="lazy">
+                </picture>
+              </figure>
+              <figure class="frame frame-menubar">
+                <picture>
+                  <source srcset="assets/img/mac-menubar-dark.webp" media="(prefers-color-scheme: dark)">
+                  <img src="assets/img/mac-menubar-light.webp" alt="The Attic menu bar panel, showing the server is up to date and at home" width="640" height="248" loading="lazy">
+                </picture>
+              </figure>
             </div>
           </article>
 
-          <!-- iPhone -->
-          <article class="bezel tile tile-phone reveal">
-            <div class="core core-night">
-              <div class="tile-copy">
-                <h3>iPhone and iPad</h3>
-                <p>A four-tab app for Files, Shared, Activity and Account, and Attic inside the Files app, so every app can open and save to it.</p>
-              </div>
-              <div class="phone phone-tile">
-                <img src="assets/img/iphone-folder-dark.webp" alt="A folder in the Attic iPhone app, in dark mode" width="644" height="1400" loading="lazy">
-              </div>
+          <article class="cell cell-phone reveal">
+            <div class="cell-copy">
+              <h3><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,18H80A22,22,0,0,0,58,40V216a22,22,0,0,0,22,22h96a22,22,0,0,0,22-22V40A22,22,0,0,0,176,18ZM70,62H186V194H70ZM80,30h96a10,10,0,0,1,10,10V50H70V40A10,10,0,0,1,80,30Zm96,196H80a10,10,0,0,1-10-10V206H186v10A10,10,0,0,1,176,226Z"/></svg>iPhone and iPad</h3>
+              <p>An app for your files, shares and activity, plus Attic inside the Files app, so every app can open and save to it.</p>
             </div>
+            <figure class="phone phone-cell">
+              <picture>
+                <source srcset="assets/img/iphone-folder-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/img/iphone-files.webp" alt="The Attic iPhone app" width="644" height="1400" loading="lazy">
+              </picture>
+            </figure>
           </article>
 
-          <!-- Web -->
-          <article class="bezel tile tile-web reveal">
-            <div class="core">
-              <div class="tile-copy">
-                <h3>And any browser</h3>
-                <p>The web app previews photos, video, audio, PDFs, text and Markdown, with Picture in Picture for video. Light and dark, naturally.</p>
-              </div>
-              <div class="shot shot-bleed">
-                <img src="assets/img/web-video-dark.webp" alt="A video playing in the Attic web viewer with its details beside it" width="1800" height="1125" loading="lazy">
-              </div>
+          <article class="cell cell-web reveal">
+            <div class="cell-copy">
+              <h3><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM40,54H216a2,2,0,0,1,2,2V90H38V56A2,2,0,0,1,40,54ZM216,202H40a2,2,0,0,1-2-2V102H218v98A2,2,0,0,1,216,202Z"/></svg>Any browser</h3>
+              <p>Preview photos, video, audio, PDFs and Markdown, with Picture in Picture for video.</p>
             </div>
+            <figure class="frame frame-bleed">
+              <img src="assets/img/web-video-dark.webp" alt="A video playing in the Attic web viewer, with its details beside it" width="1800" height="1125" loading="lazy">
+            </figure>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ JUST FILES ============ -->
-    <section class="section sand">
-      <div class="wrap split">
-        <div class="split-text reveal">
-          <h2>Just files.<br><em>In a folder.</em><br>Yours.</h2>
-          <p class="body-lg">Attic keeps everything as normal files in a normal folder, not as blobs in a database. Open them over SMB or in your NAS’s own file manager, and Attic notices what changed.</p>
-          <p class="body-lg muted">If you ever stop using Attic, your files are simply there, right where you left them.</p>
+    <!-- Plain files: statement plus a wide folder listing -->
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="statement reveal">
+          <h2>Your files stay plain files.</h2>
+          <p class="body-lg">Everything lives in a normal folder on your NAS. Edit it over SMB and Attic picks up the change. If you ever leave, there is nothing to export.</p>
         </div>
-        <div class="bezel reveal">
-          <div class="core tree">
-            <div class="tree-head"><span class="dot"></span>/volume1/attic</div>
-            <ol>
-              <li class="d0">users/</li>
-              <li class="d1">alex/</li>
-              <li class="d2">Documents/</li>
-              <li class="d3 f">Taxes 2025.pdf</li>
-              <li class="d2">Lake House 2026/</li>
-              <li class="d3 f">Itinerary.pdf</li>
-              <li class="d3 f lit">Lake at Dusk.jpg <span>edited over SMB · picked up</span></li>
-              <li class="d1">sam/</li>
-              <li class="d2">Homework/</li>
-              <li class="d0">shared/</li>
-              <li class="d1">Family Photos/</li>
-            </ol>
+        <div class="listing reveal" role="img" aria-label="A folder listing: users/alex, users/sam and shared, each holding ordinary files">
+          <div class="listing-head"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M211.28,199a30,30,0,1,0-38.56,0,38.09,38.09,0,0,0-18.52,23.5,6,6,0,0,0,4.26,7.34,6.26,6.26,0,0,0,1.54.2,6,6,0,0,0,5.8-4.46C168.86,214,179.63,206,192,206s23.14,8,26.2,19.54a6,6,0,0,0,11.6-3.08A38.09,38.09,0,0,0,211.28,199ZM192,158a18,18,0,1,1-18,18A18,18,0,0,1,192,158Zm38-70v32a6,6,0,0,1-12,0V88a2,2,0,0,0-2-2H130.67a14,14,0,0,1-8.4-2.8L94.53,62.4a2,2,0,0,0-1.2-.4H40a2,2,0,0,0-2,2V200a2,2,0,0,0,2,2h80a6,6,0,0,1,0,12H40a14,14,0,0,1-14-14V64A14,14,0,0,1,40,50H93.33a14,14,0,0,1,8.4,2.8l27.74,20.8a2,2,0,0,0,1.2.4H216A14,14,0,0,1,230,88Z"/></svg><code>/volume1/attic</code></div>
+          <div class="listing-cols">
+            <ul>
+              <li class="dir">users/alex/</li>
+              <li>Documents/Taxes 2025.pdf</li>
+              <li>Lake House 2026/Itinerary.pdf</li>
+              <li class="hot">Lake House 2026/Lake at Dusk.jpg</li>
+            </ul>
+            <ul>
+              <li class="dir">users/sam/</li>
+              <li>Homework/Essay draft.docx</li>
+              <li>Music/Grandpa’s Banjo.m4a</li>
+            </ul>
+            <ul>
+              <li class="dir">shared/</li>
+              <li>Family Photos/2026/</li>
+              <li>Recipes/Sunday sauce.md</li>
+            </ul>
           </div>
+          <p class="listing-note"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,48V96a6,6,0,0,1-6,6H168a6,6,0,0,1,0-12h33.52L183.47,72a81.51,81.51,0,0,0-57.53-24h-.46A81.5,81.5,0,0,0,68.19,71.28a6,6,0,1,1-8.38-8.58,93.38,93.38,0,0,1,65.67-26.76H126a93.45,93.45,0,0,1,66,27.53l18,18V48a6,6,0,0,1,12,0ZM187.81,184.72a81.5,81.5,0,0,1-57.29,23.34h-.46a81.51,81.51,0,0,1-57.53-24L54.48,166H88a6,6,0,0,0,0-12H40a6,6,0,0,0-6,6v48a6,6,0,0,0,12,0V174.48l18,18.05a93.45,93.45,0,0,0,66,27.53h.52a93.38,93.38,0,0,0,65.67-26.76,6,6,0,1,0-8.38-8.58Z"/></svg>Lake at Dusk.jpg was edited over SMB. Attic noticed and synced it.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ SHARING ============ -->
-    <section class="section night" id="sharing">
-      <div class="sky sky-soft" aria-hidden="true"><div class="glow glow-c"></div></div>
-      <div class="wrap split split-rev">
-        <div class="split-text reveal">
-          <h2>Send a link.<br><em>Keep the keys.</em></h2>
-          <p class="body-lg">Make a link for any file or folder, with an optional password, an expiry date, and download or upload permissions. In Finder it’s right-click, Copy Link.</p>
-          <ul class="ticks">
-            <li>Shared folders between everyone on the server</li>
-            <li>Upload links, so Grandma can send you the photos</li>
-            <li>A clean public page, served from your own home</li>
+    <!-- Sharing: copy left, a working share panel right -->
+    <section class="section" id="sharing">
+      <div class="wrap split">
+        <div class="reveal">
+          <h2>Share a link, set the rules.</h2>
+          <p class="body-lg">Any file or folder gets a link, with an optional password, an expiry date, and download or upload permission.</p>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg>Shared folders for everyone on your server</li>
+            <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg>Upload links, so others can send files to you</li>
+            <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg>Right-click › Copy Attic Link in Finder</li>
           </ul>
         </div>
 
-        <div class="bezel bezel-dark reveal">
-          <div class="core core-glass share">
-            <div class="share-top">
-              <span class="share-ico"><span class="fold"></span></span>
-              <div>
-                <p class="share-t">Lake House 2026</p>
-                <p class="share-s">Folder · 14 items · 212 MB</p>
-              </div>
+        <div class="share reveal" aria-label="Example link settings">
+          <div class="share-top">
+            <span class="share-ico"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M211.28,199a30,30,0,1,0-38.56,0,38.09,38.09,0,0,0-18.52,23.5,6,6,0,0,0,4.26,7.34,6.26,6.26,0,0,0,1.54.2,6,6,0,0,0,5.8-4.46C168.86,214,179.63,206,192,206s23.14,8,26.2,19.54a6,6,0,0,0,11.6-3.08A38.09,38.09,0,0,0,211.28,199ZM192,158a18,18,0,1,1-18,18A18,18,0,0,1,192,158Zm38-70v32a6,6,0,0,1-12,0V88a2,2,0,0,0-2-2H130.67a14,14,0,0,1-8.4-2.8L94.53,62.4a2,2,0,0,0-1.2-.4H40a2,2,0,0,0-2,2V200a2,2,0,0,0,2,2h80a6,6,0,0,1,0,12H40a14,14,0,0,1-14-14V64A14,14,0,0,1,40,50H93.33a14,14,0,0,1,8.4,2.8l27.74,20.8a2,2,0,0,0,1.2.4H216A14,14,0,0,1,230,88Z"/></svg></span>
+            <div>
+              <p class="share-t">Lake House 2026</p>
+              <p class="share-s">Folder, 14 items</p>
             </div>
-            <div class="share-link">
-              <span>attic.example.com/s/<b>k7Qm2x</b></span>
-              <button class="copy" type="button" data-copy="https://attic.example.com/s/k7Qm2x">Copy</button>
-            </div>
-            <div class="opt"><span>Password</span><span class="pill-v">••••••••</span><span class="sw on"></span></div>
-            <div class="opt"><span>Expires</span><span class="pill-v">Jan 11, 2027</span><span class="sw on"></span></div>
-            <div class="opt"><span>Allow downloads</span><span class="sw on"></span></div>
-            <div class="opt"><span>Allow uploads</span><span class="sw"></span></div>
-            <p class="share-foot">Served privately from a family server</p>
           </div>
+          <div class="share-link">
+            <code>attic.example.com/s/k7Qm2x</code>
+            <button class="copy" type="button" data-copy="https://attic.example.com/s/k7Qm2x"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,34H88a6,6,0,0,0-6,6V82H40a6,6,0,0,0-6,6V216a6,6,0,0,0,6,6H168a6,6,0,0,0,6-6V174h42a6,6,0,0,0,6-6V40A6,6,0,0,0,216,34ZM162,210H46V94H162Zm48-48H174V88a6,6,0,0,0-6-6H94V46H210Z"/></svg><span>Copy</span></button>
+          </div>
+          <div class="opt"><span>Password</span><span class="sw on"></span></div>
+          <div class="opt"><span>Expires Jan 11, 2027</span><span class="sw on"></span></div>
+          <div class="opt"><span>Allow downloads</span><span class="sw on"></span></div>
+          <div class="opt"><span>Allow uploads</span><span class="sw"></span></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ SAFE ============ -->
-    <section class="section paper" id="safe">
+    <!-- Safety: 2 x 2 matrix, no cards -->
+    <section class="section section-alt">
       <div class="wrap">
-        <header class="sec-head reveal">
-          <h2>Built like it’s holding<br><em>the only copy.</em></h2>
-          <p class="sec-sub">Because for a lot of families, it is.</p>
-        </header>
-        <div class="grid-4">
-          <article class="bezel reveal">
-            <div class="core feat">
-              <svg class="ico" viewBox="0 0 32 32"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 6v5h5"/><path d="M16 10.5V16l3.5 2.5"/></svg>
-              <h3>Versions and trash</h3>
-              <p>Every file keeps its history, and deleted things wait in the trash for as long as you choose.</p>
-            </div>
-          </article>
-          <article class="bezel reveal">
-            <div class="core feat">
-              <svg class="ico" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/><circle cx="16" cy="20.5" r="1.6"/></svg>
-              <h3>Two-factor sign-in</h3>
-              <p>Plus passkeys, Sign in with Apple and Google, if you want them. Each one is your call.</p>
-            </div>
-          </article>
-          <article class="bezel reveal">
-            <div class="core feat">
-              <svg class="ico" viewBox="0 0 32 32"><path d="M16 4 6 8v7c0 6.5 4.3 11.3 10 13 5.7-1.7 10-6.5 10-13V8z"/><path d="m11.5 16 3.2 3.2 6-6.4"/></svg>
-              <h3>HTTPS at home</h3>
-              <p>Attic makes its own certificate, and the apps pin it the first time they connect.</p>
-            </div>
-          </article>
-          <article class="bezel reveal">
-            <div class="core feat">
-              <svg class="ico" viewBox="0 0 32 32"><path d="M23 7.5a8.6 8.6 0 0 0-14 0"/><ellipse cx="16" cy="11" rx="9" ry="3.5"/><path d="M7 11v10c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V11"/><path d="M7 16c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5"/></svg>
-              <h3>Nightly backups</h3>
-              <p>The index is backed up every night, and <code>attic doctor</code> checks that everything is healthy.</p>
-            </div>
-          </article>
+        <h2 class="reveal">Safe by default.</h2>
+        <div class="matrix">
+          <div class="reveal"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M134,80v44.6l37.09,22.25a6,6,0,0,1-6.18,10.3l-40-24A6,6,0,0,1,122,128V80a6,6,0,0,1,12,0Zm-6-46A93.4,93.4,0,0,0,61.51,61.56c-8.58,8.68-16,17-23.51,25.8V64a6,6,0,0,0-12,0v40a6,6,0,0,0,6,6H72a6,6,0,0,0,0-12H44.73C52.86,88.29,60.79,79.35,70,70a82,82,0,1,1,1.7,117.62,6,6,0,1,0-8.24,8.72A94,94,0,1,0,128,34Z"/></svg><h3>Versions and trash</h3><p>Every file keeps its history. Deleted things wait in the trash for as long as you choose.</p></div>
+          <div class="reveal"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,82H174V56a46,46,0,0,0-92,0V82H48A14,14,0,0,0,34,96V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V96A14,14,0,0,0,208,82ZM94,56a34,34,0,0,1,68,0V82H94ZM210,208a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V96a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2Zm-82-94a26,26,0,0,0-6,51.29V184a6,6,0,0,0,12,0V165.29A26,26,0,0,0,128,114Zm0,40a14,14,0,1,1,14-14A14,14,0,0,1,128,154Z"/></svg><h3>Two-factor sign-in</h3><p>Plus passkeys, and Sign in with Apple or Google if you turn them on.</p></div>
+          <div class="reveal"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,42H48A14,14,0,0,0,34,56v56c0,51.94,25.12,83.4,46.2,100.64,22.73,18.6,45.27,24.89,46.22,25.15a6,6,0,0,0,3.16,0c.95-.26,23.49-6.55,46.22-25.15C196.88,195.4,222,163.94,222,112V56A14,14,0,0,0,208,42Zm2,70c0,37.76-13.94,68.39-41.44,91.06A131.17,131.17,0,0,1,128,225.72a130.94,130.94,0,0,1-40.56-22.66C59.94,180.39,46,149.76,46,112V56a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76Z"/></svg><h3>HTTPS at home</h3><p>Attic makes its own certificate, and the apps pin it the first time they connect.</p></div>
+          <div class="reveal"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,26C75.29,26,34,49.72,34,80v96c0,30.28,41.29,54,94,54s94-23.72,94-54V80C222,49.72,180.71,26,128,26Zm0,12c44.45,0,82,19.23,82,42s-37.55,42-82,42S46,102.77,46,80,83.55,38,128,38Zm82,138c0,22.77-37.55,42-82,42s-82-19.23-82-42V154.79C62,171.16,92.37,182,128,182s66-10.84,82-27.21Zm0-48c0,22.77-37.55,42-82,42s-82-19.23-82-42V106.79C62,123.16,92.37,134,128,134s66-10.84,82-27.21Z"/></svg><h3>Nightly backups</h3><p>The index is backed up every night, and <code>attic doctor</code> checks that everything is healthy.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ RUN BY YOU ============ -->
-    <section class="section sand">
+    <!-- Running it: wide screenshot, notes underneath -->
+    <section class="section">
       <div class="wrap">
-        <header class="sec-head sec-head-left reveal">
-          <h2>You’re the admin.<br><em>It doesn’t feel like a job.</em></h2>
-        </header>
-        <div class="run">
-          <div class="bezel run-shot reveal">
-            <div class="core core-flush">
-              <img src="assets/img/web-admin-people.webp" alt="The Attic server People page, with storage quota bars for each person" width="1800" height="1125" loading="lazy">
-            </div>
-          </div>
-          <ol class="run-list">
-            <li class="reveal"><span class="num">01</span><div><h3>A setup wizard</h3><p>Storage, network, your account and invites, one calm step at a time.</p></div></li>
-            <li class="reveal"><span class="num">02</span><div><h3>Server pages</h3><p>People, settings, quotas, links and storage, all in one place.</p></div></li>
-            <li class="reveal"><span class="num">03</span><div><h3>Reach it from anywhere</h3><p>Cloudflare Tunnel, Tailscale, or your own reverse proxy.</p></div></li>
-            <li class="reveal"><span class="num">04</span><div><h3>Works with AI assistants</h3><p>An MCP endpoint with OAuth lets Claude and other clients work with your files, only if you turn it on.</p></div></li>
-            <li class="reveal"><span class="num">05</span><div><h3>One-command upgrades</h3><p>With a backup first, and automatic rollback if anything goes wrong.</p></div></li>
-          </ol>
+        <h2 class="reveal">Easy to run, for whoever runs it.</h2>
+        <figure class="frame frame-wide reveal">
+          <img src="assets/img/web-admin-people.webp" alt="The Attic server People page, with a storage quota for each person" width="1800" height="1125" loading="lazy">
+        </figure>
+        <div class="notes">
+          <div class="reveal"><h3>Setup wizard</h3><p>Storage, network, your account and invites, one step at a time.</p></div>
+          <div class="reveal"><h3>Remote access</h3><p>Cloudflare Tunnel, Tailscale or your own reverse proxy.</p></div>
+          <div class="reveal"><h3>AI assistants</h3><p>An MCP endpoint with OAuth lets Claude work with your files, if you allow it.</p></div>
+          <div class="reveal"><h3>Safe upgrades</h3><p>One command, a backup first, and automatic rollback if it fails.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ INSTALL ============ -->
-    <section class="section night" id="install">
-      <div class="sky sky-soft" aria-hidden="true"><div class="glow glow-d"></div></div>
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <h2>About fifteen minutes,<br><em>start to lights on.</em></h2>
-          <p class="sec-sub">You need a NAS or Linux machine with Docker: Synology, Unraid, TrueNAS, a Raspberry Pi 4 or newer, or any server.</p>
-        </header>
-
-        <div class="bezel bezel-dark term-wrap reveal">
-          <div class="core term">
-            <div class="term-bar"><i></i><i></i><i></i><span>On your NAS</span>
-              <button class="copy copy-term" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anthonycastelli/attic-server/main/deploy/install.sh -o attic-install.sh &amp;&amp; sudo sh attic-install.sh">Copy</button>
-            </div>
-            <pre><code><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/anthonycastelli/attic-server/main/deploy/install.sh -o attic-install.sh <span class="op">&amp;&amp;</span> sudo sh attic-install.sh</code></pre>
-          </div>
+    <!-- Install: centered command, three verbs -->
+    <section class="section section-alt" id="install">
+      <div class="wrap install">
+        <h2 class="reveal">Up and running in about 15 minutes.</h2>
+        <p class="body-lg reveal">You need a NAS or Linux machine with Docker. Synology, Unraid, TrueNAS and Raspberry Pi 4 all work, on amd64 or arm64.</p>
+        <div class="term reveal">
+          <code><span class="prompt">$</span> curl -fsSL https://raw.githubusercontent.com/anthonycastelli/attic-server/main/deploy/install.sh -o attic-install.sh &amp;&amp; sudo sh attic-install.sh</code>
+          <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anthonycastelli/attic-server/main/deploy/install.sh -o attic-install.sh &amp;&amp; sudo sh attic-install.sh"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,34H88a6,6,0,0,0-6,6V82H40a6,6,0,0,0-6,6V216a6,6,0,0,0,6,6H168a6,6,0,0,0,6-6V174h42a6,6,0,0,0,6-6V40A6,6,0,0,0,216,34ZM162,210H46V94H162Zm48-48H174V88a6,6,0,0,0-6-6H94V46H210Z"/></svg><span>Copy</span></button>
         </div>
-
         <ol class="steps">
-          <li class="reveal"><span class="num">1</span><h3>Run the installer</h3><p>It asks a few questions, starts Attic, and prints the address and a one-time setup token.</p></li>
-          <li class="reveal"><span class="num">2</span><h3>Open the setup wizard</h3><p>Choose your storage, set up the network, and make your account.</p></li>
-          <li class="reveal"><span class="num">3</span><h3>Invite the family</h3><p>Everyone installs the app, signs in, and finds Attic in Finder and Files.</p></li>
+          <li class="reveal"><h3>Run the installer</h3><p>It starts Attic and prints the address and a one-time setup token.</p></li>
+          <li class="reveal"><h3>Finish setup</h3><p>The wizard sets up storage, the network and your account.</p></li>
+          <li class="reveal"><h3>Invite your family</h3><p>Everyone installs the app and signs in.</p></li>
         </ol>
+        <p class="more reveal"><a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/getting-started.md">Read the full getting started guide <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></a></p>
+      </div>
+    </section>
 
-        <div class="doc-links reveal">
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/getting-started.md">Getting started</a>
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/install.md">Install guide</a>
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/remote-access.md">Remote access</a>
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/apps.md">The apps</a>
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/assistants.md">AI assistants</a>
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/docs/upgrade.md">Upgrading</a>
+    <!-- Gallery: horizontal snap -->
+    <section class="section gallery-sec" aria-label="Screenshots">
+      <div class="wrap"><h2 class="reveal">A closer look.</h2></div>
+      <div class="gallery reveal" tabindex="0" aria-label="Screenshots, scroll sideways">
+        <figure><div class="frame"><img src="assets/img/web-photo.webp" alt="A photo open in the Attic web viewer" width="1800" height="1125" loading="lazy"></div><figcaption>Photos at full size, with their details.</figcaption></figure>
+        <figure class="tall"><div class="frame"><picture><source srcset="assets/img/mac-settings-finder-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/img/mac-settings-finder-light.webp" alt="Mac settings for which Attic actions appear in the Finder right-click menu" width="1120" height="1180" loading="lazy"></picture></div><figcaption>Choose what the Finder menu shows.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/img/web-markdown.webp" alt="A Markdown file shown rendered in the Attic web app" width="1800" height="1125" loading="lazy"></div><figcaption>Markdown, rendered.</figcaption></figure>
+        <figure class="tall"><div class="frame"><picture><source srcset="assets/img/mac-invite-ready-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/img/mac-invite-ready-light.webp" alt="An invite ready to send from the Mac app" width="880" height="970" loading="lazy"></picture></div><figcaption>Invite someone from your Mac.</figcaption></figure>
+        <figure class="tall"><div class="frame"><picture><source srcset="assets/img/ipad-files-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/img/ipad-files-light.webp" alt="The Attic app on iPad" width="1032" height="1376" loading="lazy"></picture></div><figcaption>On iPad.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Source: plain text with links, no cards -->
+    <section class="section section-alt">
+      <div class="wrap source">
+        <h2 class="reveal">Source available. Yours to host.</h2>
+        <p class="body-lg reveal">Attic is licensed under FSL-1.1-ALv2. Use it, change it and self-host it for yourself, your family or your company. Each release becomes Apache 2.0 after two years.</p>
+        <div class="repo-links reveal">
+          <a href="https://github.com/anthonycastelli/attic-server"><strong>attic-server</strong><span>Server, web app and Docker image</span><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></a>
+          <a href="https://github.com/anthonycastelli/attic-app"><strong>attic-app</strong><span>Mac, iPhone and iPad app</span><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></a>
+          <a href="https://github.com/anthonycastelli/attic-api"><strong>attic-api</strong><span>Shared API models</span><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></a>
         </div>
+        <p class="sponsor reveal">Attic is built and maintained by one person. If it saves you a cloud storage bill, please consider <a href="https://github.com/sponsors/anthonycastelli">sponsoring it</a>.</p>
       </div>
     </section>
 
-    <!-- ============ GALLERY ============ -->
-    <section class="section paper gallery-sec" aria-label="Screenshots">
+    <!-- Maker: closing band that bookends the hero's dusk panel -->
+    <section class="section maker-sec">
       <div class="wrap">
-        <header class="sec-head sec-head-left reveal">
-          <h2>Quiet, careful,<br><em>and easy to live with.</em></h2>
-        </header>
-      </div>
-      <div class="gallery reveal" tabindex="0" aria-label="Screenshot gallery, scroll sideways">
-        <figure><div class="bezel"><div class="core core-flush"><img src="assets/img/web-photo.webp" alt="A photo open in the Attic web viewer" width="1800" height="1125" loading="lazy"></div></div><figcaption>Photos, full size, with their details</figcaption></figure>
-        <figure><div class="bezel"><div class="core core-flush"><img src="assets/img/web-markdown.webp" alt="A Markdown file shown rendered in the Attic web app" width="1800" height="1125" loading="lazy"></div></div><figcaption>Markdown, rendered</figcaption></figure>
-        <figure class="tall"><div class="bezel"><div class="core core-flush"><img src="assets/img/ipad-files-light.webp" alt="The Attic app on iPad" width="1032" height="1376" loading="lazy"></div></div><figcaption>On iPad</figcaption></figure>
-        <figure><div class="bezel"><div class="core core-flush"><img src="assets/img/web-browse-dark.webp" alt="The Attic web file browser in dark mode" width="800" height="500" loading="lazy"></div></div><figcaption>The file browser, after dark</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- ============ OPEN SOURCE ============ -->
-    <section class="section sand" id="source">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <h2>Read every line.<br><em>Host it forever.</em></h2>
-          <p class="sec-sub">Attic is licensed under FSL-1.1-ALv2. Use it, self-host it, change it and share it, for yourself, your family or your company. Two years after each release, that release also becomes Apache 2.0.</p>
-        </header>
-        <div class="repos">
-          <a class="bezel repo reveal" href="https://github.com/anthonycastelli/attic-server">
-            <div class="core">
-              <p class="repo-n">attic-server</p>
-              <p>The server, web app, Docker image, install scripts and docs. Swift and Vapor.</p>
-              <span class="repo-go">Open on GitHub <svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-            </div>
-          </a>
-          <a class="bezel repo reveal" href="https://github.com/anthonycastelli/attic-app">
-            <div class="core">
-              <p class="repo-n">attic-app</p>
-              <p>The Mac, iPhone and iPad app, with the Finder and Files extensions. SwiftUI.</p>
-              <span class="repo-go">Open on GitHub <svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-            </div>
-          </a>
-          <a class="bezel repo reveal" href="https://github.com/anthonycastelli/attic-api">
-            <div class="core">
-              <p class="repo-n">attic-api</p>
-              <p>The API models shared by the server and the apps. Foundation only, builds on Linux.</p>
-              <span class="repo-go">Open on GitHub <svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-            </div>
-          </a>
-        </div>
-        <p class="sponsor reveal">Attic is built and looked after by one person. If it keeps your family’s photos safe, or saves you a cloud bill,
-          <a href="https://github.com/sponsors/anthonycastelli">consider sponsoring it</a>.</p>
-      </div>
-    </section>
-
-    <!-- ============ MADE BY ANT ============ -->
-    <section class="section maker">
-      <div class="sky" aria-hidden="true"><div class="stars stars-faint"></div><div class="glow glow-e"></div></div>
-      <div class="wrap maker-inner">
-        <div class="bezel bezel-dark maker-card reveal">
-          <div class="core core-glass">
-            <h2>Built by one person,<br><em>who makes apps.</em></h2>
-            <p class="body-lg">I’m Anthony, and under the name Apps by Ant I make small, careful, native apps for Mac and iPhone. Attic started because I wanted my own family’s files somewhere I trust. If you like how it feels, there’s more where it came from.</p>
-            <a class="btn btn-lamp" href="https://appsbyant.com">See my other apps at appsbyant.com
-              <span class="nub"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-            </a>
-          </div>
+        <div class="maker dusk reveal">
+          <h2>Made by Apps by Ant.</h2>
+          <p>Attic is built by Anthony Castelli, who makes small, native apps for Mac and iPhone.</p>
+          <a class="btn btn-lamp" href="https://appsbyant.com">Visit appsbyant.com<span class="nub"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -427,35 +296,21 @@
   <footer class="foot">
     <div class="wrap foot-inner">
       <div class="foot-brand">
-        <img src="assets/brand/attic-lockup-horizontal-on-dark.svg" alt="Attic" width="120" height="40">
-        <p>Your files, up in the attic, with the light on.</p>
+        <picture>
+          <source srcset="assets/brand/attic-lockup-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)">
+          <img src="assets/brand/attic-lockup-horizontal.svg" alt="Attic" width="112" height="37">
+        </picture>
+        <p>Your files, up in the attic.</p>
       </div>
       <nav class="foot-links" aria-label="Footer">
-        <div>
-          <p>Attic</p>
-          <a href="#everywhere">Apps</a>
-          <a href="#sharing">Sharing</a>
-          <a href="#install">Install</a>
-          <a href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Docs</a>
-        </div>
-        <div>
-          <p>Source</p>
-          <a href="https://github.com/anthonycastelli/attic-server">Server</a>
-          <a href="https://github.com/anthonycastelli/attic-app">Apps</a>
-          <a href="https://github.com/anthonycastelli/attic-server/blob/main/LICENSE.md">License</a>
-          <a href="https://github.com/sponsors/anthonycastelli">Sponsor</a>
-        </div>
-        <div>
-          <p>Maker</p>
-          <a href="https://appsbyant.com">appsbyant.com</a>
-          <a href="https://github.com/anthonycastelli">GitHub</a>
-        </div>
+        <a href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Docs</a>
+        <a href="https://github.com/anthonycastelli/attic-server">GitHub</a>
+        <a href="https://github.com/anthonycastelli/attic-server/blob/main/LICENSE.md">License</a>
+        <a href="https://github.com/sponsors/anthonycastelli">Sponsor</a>
+        <a href="https://appsbyant.com">appsbyant.com</a>
       </nav>
     </div>
-    <div class="wrap foot-base">
-      <span>© 2026 Anthony Castelli · Apps by Ant</span>
-      <span>Self-hosted, source available, yours.</span>
-    </div>
+    <div class="wrap foot-base">© 2026 Anthony Castelli</div>
   </footer>
 </body>
 </html>

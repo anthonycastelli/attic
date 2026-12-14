@@ -1,24 +1,22 @@
-// Attic site: reveals, menu, copy buttons, little switches.
+// Attic site: scroll reveals, mobile menu, copy buttons, share-panel switches.
 (() => {
   const root = document.documentElement;
+  root.classList.add('js');
 
-  // Scroll reveals
+  // Reveal sections as they enter the viewport (IntersectionObserver, no scroll listeners)
   const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!('IntersectionObserver' in window)) {
     els.forEach(el => el.classList.add('in'));
   } else {
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        const el = e.target;
-        // stagger siblings that enter together
-        const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-        const i = Math.max(0, sibs.indexOf(el));
-        el.style.transitionDelay = `${Math.min(i, 5) * 70}ms`;
-        el.classList.add('in');
-        io.unobserve(el);
+        const sibs = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+        e.target.style.transitionDelay = `${Math.min(Math.max(0, sibs.indexOf(e.target)), 4) * 60}ms`;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     els.forEach(el => io.observe(el));
   }
 
@@ -35,23 +33,22 @@
   menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // Copy buttons
+  // Copy buttons: say "Copied" for a moment
   document.querySelectorAll('[data-copy]').forEach(btn => {
+    const label = btn.querySelector('span');
     btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { return; }
-      const was = btn.textContent;
-      btn.textContent = 'Copied';
-      btn.classList.add('done');
-      setTimeout(() => { btn.textContent = was; btn.classList.remove('done'); }, 1600);
+      label.textContent = 'Copied';
+      setTimeout(() => { label.textContent = 'Copy'; }, 1600);
     });
   });
 
-  // Share-sheet switches are toys, but they should feel real
+  // Share-panel switches toggle, with switch semantics for assistive tech
   document.querySelectorAll('.sw').forEach(sw => {
     sw.setAttribute('role', 'switch');
     sw.setAttribute('tabindex', '0');
     sw.setAttribute('aria-checked', String(sw.classList.contains('on')));
-    sw.setAttribute('aria-label', sw.parentElement.firstElementChild.textContent);
+    sw.setAttribute('aria-label', sw.previousElementSibling.textContent);
     const flip = () => sw.setAttribute('aria-checked', String(sw.classList.toggle('on')));
     sw.addEventListener('click', flip);
     sw.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
