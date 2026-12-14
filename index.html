@@ -45,6 +45,7 @@
       <div class="nav-links">
         <a href="#apps">Apps</a>
         <a href="#sharing">Sharing</a>
+        <a href="#features">Features</a>
         <a href="#install">Install</a>
         <a href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Docs</a>
       </div>
@@ -56,6 +57,7 @@
   <div class="menu" id="menu" aria-hidden="true">
     <a href="#apps">Apps</a>
     <a href="#sharing">Sharing</a>
+        <a href="#features">Features</a>
     <a href="#install">Install</a>
     <a href="https://github.com/anthonycastelli/attic-server/tree/main/docs">Docs</a>
     <a href="https://github.com/anthonycastelli/attic-server">GitHub</a>
@@ -233,6 +235,59 @@
           <div class="reveal"><h3>Remote access</h3><p>Cloudflare Tunnel, Tailscale or your own reverse proxy.</p></div>
           <div class="reveal"><h3>AI assistants</h3><p>An MCP endpoint with OAuth lets Claude work with your files, if you allow it.</p></div>
           <div class="reveal"><h3>Safe upgrades</h3><p>One command, a backup first, and automatic rollback if it fails.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features: a highlighted search panel, then three grouped lists -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="reveal">Everything else Attic does.</h2>
+        <div class="feat-search reveal">
+          <div>
+            <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M212.24,83.76l-56-56A6,6,0,0,0,152,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V88A6,6,0,0,0,212.24,83.76ZM158,46.48,193.52,82H158ZM200,218H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2h90V88a6,6,0,0,0,6,6h50V216A2,2,0,0,1,200,218Zm-48.11-50.59a34.05,34.05,0,1,0-8.48,8.48l12.35,12.35a6,6,0,0,0,8.48-8.48ZM102,148a22,22,0,1,1,22,22A22,22,0,0,1,102,148Z"/></svg>
+            <h3>Search reads inside your files.</h3>
+            <p>Find a PDF by a sentence in it, or a photo of a receipt by the words on it. Results show the passage that matched.</p>
+          </div>
+          <ul class="chips" aria-label="What search can read">
+            <li>PDFs</li>
+            <li>Word</li>
+            <li>Excel</li>
+            <li>PowerPoint</li>
+            <li>Text and code</li>
+            <li>Writing in photos</li>
+          </ul>
+        </div>
+        <div class="feat-groups">
+          <div class="feat-group reveal">
+            <h3><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M243.6,148.8a6,6,0,0,1-8.4-1.2A53.58,53.58,0,0,0,192,126a6,6,0,0,1,0-12,26,26,0,1,0-25.18-32.5,6,6,0,0,1-11.62-3,38,38,0,1,1,59.91,39.63A65.69,65.69,0,0,1,244.8,140.4,6,6,0,0,1,243.6,148.8ZM189.19,213a6,6,0,0,1-2.19,8.2,5.9,5.9,0,0,1-3,.81,6,6,0,0,1-5.2-3,59,59,0,0,0-101.62,0,6,6,0,1,1-10.38-6A70.1,70.1,0,0,1,103,182.55a46,46,0,1,1,50.1,0A70.1,70.1,0,0,1,189.19,213ZM128,178a34,34,0,1,0-34-34A34,34,0,0,0,128,178ZM70,120a6,6,0,0,0-6-6A26,26,0,1,1,89.18,81.49a6,6,0,1,0,11.62-3,38,38,0,1,0-59.91,39.63A65.69,65.69,0,0,0,11.2,140.4a6,6,0,1,0,9.6,7.2A53.58,53.58,0,0,1,64,126,6,6,0,0,0,70,120Z"/></svg>Work together</h3>
+            <dl>
+              <div><dt>Request Files</dt><dd>A link anyone can use to send files into a folder, no account needed.</dd></div>
+              <div><dt>Comments</dt><dd>Talk about a file, and type @ and a name to let someone know.</dd></div>
+              <div><dt>Activity</dt><dd>See who added what to your shared folders, with a notification when it happens.</dd></div>
+              <div><dt>Photo galleries</dt><dd>Folder links full of photos open as a gallery, with Download All as one zip.</dd></div>
+              <div><dt>Download limits</dt><dd>Private links can allow one download, five, ten, or viewing only.</dd></div>
+            </dl>
+          </div>
+          <div class="feat-group reveal">
+            <h3><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a94,94,0,0,1-92.74,94H128a93.43,93.43,0,0,1-64.5-25.65,6,6,0,1,1,8.24-8.72A82,82,0,1,0,70,70l-.19.19L39.44,98H72a6,6,0,0,1,0,12H24a6,6,0,0,1-6-6V56a6,6,0,0,1,12,0V90.34L61.63,61.4A94,94,0,0,1,222,128Z"/></svg>Undo and tidy up</h3>
+            <dl>
+              <div><dt>Rewind</dt><dd>Put a folder back as it was at an earlier time, after showing what will change.</dd></div>
+              <div><dt>Deleted items</dt><dd>Each folder lists what was deleted from it, ready to restore in place.</dd></div>
+              <div><dt>Storage cleanup</dt><dd>Find duplicates, old videos and your largest files, and clear them out.</dd></div>
+              <div><dt>Starred and Recent</dt><dd>Star what you use most, and see what changed lately.</dd></div>
+            </dl>
+          </div>
+          <div class="feat-group reveal">
+            <h3><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,74H206V64a22,22,0,0,0-22-22H40A22,22,0,0,0,18,64v96a22,22,0,0,0,22,22H154v10a22,22,0,0,0,22,22h48a22,22,0,0,0,22-22V96A22,22,0,0,0,224,74ZM40,170a10,10,0,0,1-10-10V64A10,10,0,0,1,40,54H184a10,10,0,0,1,10,10V74H176a22,22,0,0,0-22,22v74Zm194,22a10,10,0,0,1-10,10H176a10,10,0,0,1-10-10V96a10,10,0,0,1,10-10h48a10,10,0,0,1,10,10ZM134,208a6,6,0,0,1-6,6H88a6,6,0,0,1,0-12h40A6,6,0,0,1,134,208Zm80-96a6,6,0,0,1-6,6H192a6,6,0,0,1,0-12h16A6,6,0,0,1,214,112Z"/></svg>On your devices</h3>
+            <dl>
+              <div><dt>Camera Uploads</dt><dd>Your iPhone backs up its photos and videos to Attic.</dd></div>
+              <div><dt>Spotlight</dt><dd>Search on your Mac or iPhone finds Attic files, even ones you never opened there.</dd></div>
+              <div><dt>Shortcuts and Siri</dt><dd>Upload to Attic or get a file’s link from a shortcut.</dd></div>
+              <div><dt>Widgets</dt><dd>Storage left and recent files, on the Home Screen, Lock Screen and Mac desktop.</dd></div>
+              <div><dt>Finds your server</dt><dd>The apps find Attic on your network, and switch addresses when you leave home.</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
