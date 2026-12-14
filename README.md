@@ -10,10 +10,6 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173.
 
-## Publish on GitHub Pages
-
-In the repo's Settings › Pages, set Source to "Deploy from a branch", branch `main`, folder `/ (root)`. The site is then at https://anthonycastelli.github.io/attic/. All paths are relative, so it also works on a custom domain (add a `CNAME` file and update the `og:url`, `og:image` and `twitter:image` tags in `index.html`).
-
 ## Layout
 
 | Path | What's there |
